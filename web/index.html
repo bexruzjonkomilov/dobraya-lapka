@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>da — Добрая лапка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="top" aria-label="da">
+        <svg class="da-logo-svg" viewBox="0 0 180 120" width="68" height="46" role="img" aria-label="da">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7df8b" />
+              <stop offset="45%" stop-color="#d49b27" />
+              <stop offset="100%" stop-color="#8c5b0a" />
+            </linearGradient>
+            <linearGradient id="darkGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2b2b2b" />
+              <stop offset="100%" stop-color="#070707" />
+            </linearGradient>
+          </defs>
+          <path d="M135 20 C162 24, 174 52, 158 84 C146 106, 118 112, 96 104" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M45 102 C18 96, 8 68, 24 38 C35 18, 58 14, 78 20" fill="none" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M66 16 H81 V96 H67 V87 C61 94, 52 98, 42 98 C24 98, 12 84, 12 65 C12 46, 24 32, 42 32 C52 32, 61 36, 66 43 Z M45 45 C34 45, 27 53, 27 65 C27 77, 34 85, 45 85 C56 85, 64 77, 64 65 C64 53, 56 45, 45 45 Z" fill="url(#darkGloss)" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M92 42 C99 35, 110 32, 122 32 C142 32, 154 44, 154 63 V96 H139 V88 C133 94, 124 98, 113 98 C96 98, 86 88, 86 76 C86 62, 99 55, 120 55 H139 V52 C139 46, 132 43, 121 43 C112 43, 105 46, 100 51 Z M118 65 C106 65, 101 69, 101 76 C101 82, 106 86, 115 86 C128 86, 139 79, 139 68 V65 Z" fill="url(#darkGloss)" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linejoin="round" />
+          <ellipse cx="122" cy="83" rx="9" ry="6.5" fill="url(#goldGrad)" />
+          <circle cx="111" cy="73" r="3.2" fill="url(#goldGrad)" />
+          <circle cx="119" cy="70" r="3.4" fill="url(#goldGrad)" />
+          <circle cx="128" cy="71" r="3.2" fill="url(#goldGrad)" />
+          <circle cx="135" cy="75" r="2.8" fill="url(#goldGrad)" />
+        </svg>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#directions" data-i18n="navDirections">Направления</a>
+        <a href="#catalog" data-i18n="navCatalog">Друзья</a>
+        <a href="#survey" data-i18n="navSurvey">Анкета</a>
+        <a href="#submissions" data-i18n="navSubmissions">Заявки</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+
+      <button type="button" class="btn btn-secondary admin-btn" id="adminLoginBtn">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="hero-tag">✨ <span data-i18n="heroBadge">Добро начинается с заботы</span> 🐾</div>
+          <h1 data-i18n="heroTitle">Пушистый друг — на пару часов или на целый день</h1>
+          <p class="hero-sub" data-i18n="heroSubtitle">
+            Безопасное и тёплое общение со спасёнными, социализированными животными под контролем ветеринара. Заполните анкету — мы подберём вам друга.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#survey" class="btn btn-primary" data-i18n="fillSurvey">Заполнить анкету →</a>
+            <a href="#catalog" class="btn btn-secondary"><span aria-hidden="true">🐾</span> <span data-i18n="viewAnimals">Смотреть животных</span></a>
+          </div>
+          <p class="hero-note" data-i18n="surveyTime">✓ Анкета займёт 2 минуты</p>
+        </div>
+        <div class="directions-stack" id="directions">
+          <a href="#survey" class="direction-box direction-rental">
+            <span class="direction-pill">💛 <span data-i18n="dir1Tag">Для гостей и семей</span></span>
+            <h2 data-i18n="dir1Title">Встреча или уход: пара часов, 1–2 дня</h2>
+            <p data-i18n="dir1Desc">Подберём питомца по характеру, аллергии и пожеланиям через анкету.</p>
+          </a>
+
+          <a href="#commercial" class="direction-box direction-commercial">
+            <span class="direction-pill">🌿 <span data-i18n="dir2Tag">Коммерческие услуги</span></span>
+            <h2 data-i18n="dir2Title">Выездные встречи, мастер-классы и B2B</h2>
+            <p data-i18n="dir2Desc">Приезжаем с дружелюбными животными в компании, школы, соццентры и на события.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="safety-box">
+          <h2>🛡️ <span data-i18n="safetyTitle">Безопасность прежде всего</span></h2>
+          <ul class="safety-list">
+            <li>🐾 <span data-i18n="safety1">Только дружелюбные животные.</span></li>
+            <li>🩺 <span data-i18n="safety2">Постоянный ветконтроль и прививки.</span></li>
+            <li>💚 <span data-i18n="safety3">Чёткие правила общения.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>🐾 <span data-i18n="catalogTitle">Друзья, которые вас ждут</span></h2>
+            <p data-i18n="catalogSub">У каждого своя история спасения и свой характер.</p>
+          </div>
+
+          <div class="filters">
+            <button type="button" class="chip active" data-cat="all" data-i18n="catAll">Все</button>
+            <button type="button" class="chip" data-cat="dogs" data-i18n="catDogs">Собаки</button>
+            <button type="button" class="chip" data-cat="cats" data-i18n="catCats">Кошки</button>
+            <button type="button" class="chip" data-cat="other" data-i18n="catOther">Другие</button>
+            <button type="button" class="chip" id="hypoToggle">🌿 <span data-i18n="catHypo">Подходит аллергикам</span></button>
+          </div>
+        </div>
+
+        <div class="animals-grid" id="animalsGrid"></div>
+      </div>
+    </section>
+    <section class="section" id="survey">
+      <div class="container">
+        <div class="panel">
+          <h2>💌 <span data-i18n="surveyTitle">Анкета подбора животного</span></h2>
+          <p class="panel-sub" data-i18n="surveyDesc">Расскажите, какое животное вам нужно, есть ли аллергия, на какой срок и ваши пожелания.</p>
+
+          <form id="surveyForm" class="form-grid">
+            <label>
+              <span data-i18n="lblName">Ваше имя</span>
+              <input type="text" name="clientName" required placeholder="Алина" />
+            </label>
+
+            <label>
+              <span data-i18n="lblPhone">Телефон или Telegram</span>
+              <input type="text" name="contact" required placeholder="+998 90 123 45 67 / @username" />
+            </label>
+
+            <label>
+              <span data-i18n="lblPetType">Какое животное вам нужно?</span>
+              <select name="petType">
+                <option value="any" data-i18n="optAny">Помогите подобрать</option>
+                <option value="dogs" data-i18n="catDogs">Собака</option>
+                <option value="cats" data-i18n="catCats">Кошка</option>
+                <option value="other" data-i18n="catOther">Другое (например, кролик)</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="lblDuration">На сколько нужно животное?</span>
+              <select name="duration">
+                <option value="few_hours" data-i18n="durHours">На пару часов</option>
+                <option value="half_day" data-i18n="durHalfDay">На полдня</option>
+                <option value="1_2_days" data-i18n="durDays">1–2 дня</option>
+                <option value="adoption" data-i18n="durAdopt">Ответственное пристройство</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="lblAllergy">Есть ли аллергия?</span>
+              <select name="allergy">
+                <option value="no" data-i18n="allergyNo">Нет аллергии</option>
+                <option value="mild" data-i18n="allergyMild">Лёгкая / нужна гипоаллергенность</option>
+                <option value="yes" data-i18n="allergyYes">Есть аллергия (уточню в пожеланиях)</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="lblCharacter">Предпочтительный характер</span>
+              <input type="text" name="character" placeholder="Спокойный, тактильный, игривый..." />
+            </label>
+
+            <label class="full-span">
+              <span data-i18n="lblWishes">Пожелания и детали встречи</span>
+              <textarea name="wishes" rows="3" placeholder="Например: встреча с детьми, спокойная обстановка, удобное время..."></textarea>
+            </label>
+
+            <div class="full-span form-footer">
+              <button type="submit" class="btn btn-primary" data-i18n="submitSurvey">Отправить анкету</button>
+              <span class="status-msg" id="surveyStatus"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commercial">
+      <div class="container">
+        <div class="panel commercial-panel">
+          <h2>🤝 <span data-i18n="commTitle">Коммерческие услуги и партнёрство</span></h2>
+          <p class="panel-sub" data-i18n="commDesc">Организуем выездные сессии общения с животными, мастер-классы, корпоративные wellness-встречи и программы для соцучреждений.</p>
+
+          <form id="commercialForm" class="form-grid">
+            <label>
+              <span data-i18n="lblOrg">Организация / имя</span>
+              <input type="text" name="organization" required placeholder="Компания / Школа / Имя" />
+            </label>
+
+            <label>
+              <span data-i18n="lblPhone">Телефон или Telegram</span>
+              <input type="text" name="contact" required placeholder="+998 97 010 74 25" />
+            </label>
+
+            <label class="full-span">
+              <span data-i18n="lblFormat">Формат мероприятия или запроса</span>
+              <input type="text" name="format" placeholder="Мастер-класс, выездная встреча, спонсорство, Senior Paws" />
+            </label>
+
+            <div class="full-span form-footer">
+              <button type="submit" class="btn btn-secondary" data-i18n="submitComm">Оставить заявку на услугу</button>
+              <span class="status-msg" id="commercialStatus"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="submissions">
+      <div class="container">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h2>📋 <span data-i18n="subTitle">Поступившие заявки</span></h2>
+              <p data-i18n="subDesc">Сохранённые анкеты подбора и коммерческие запросы платформы.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="refreshSubmissionsBtn" data-i18n="refreshBtn">Обновить список</button>
+          </div>
+
+          <h3 class="sub-block-title" data-i18n="surveysListTitle">Анкеты подбора</h3>
+          <div id="surveysList" class="submissions-list"></div>
+
+          <h3 class="sub-block-title" data-i18n="commercialListTitle">Коммерческие заявки</h3>
+          <div id="commercialList" class="submissions-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <strong>🐾 da</strong>
+        <p data-i18n="motto">Тепло, которое объединяет · Ташкент</p>
+      </div>
+      <div class="footer-links">
+        <span>+998 97 010 74 25</span>
+        <span>tozievamarzona08@gmail.com</span>
+        <a href="https://t.me/tojiyeva_marjona08" target="_blank" rel="noreferrer">@tojiyeva_marjona08</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

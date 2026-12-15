@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>da — To‘liq Admin Boshqaruv</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f2eb; color: #18231c; padding: 20px;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; }
+    .card {
+      background: #ffffff; border: 1px solid #dfe5dc; border-radius: 18px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(24, 35, 28, 0.05);
+    }
+    .login-card { max-width: 380px; margin: 40px auto; }
+    h1, h2 { margin: 0 0 10px; }
+    p.sub { margin: 0 0 16px; color: #55655c; font-size: 14px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #cdd6ca; font-size: 14px; font-family: inherit; background: #fcfbf8;
+    }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 44px; }
+    .eye-btn {
+      position: absolute; right: 6px; background: transparent; color: #18231c;
+      padding: 6px 8px; border-radius: 8px; font-size: 16px; line-height: 1;
+    }
+    .eye-btn:hover { background: #eef2ec; }
+    .row-check { flex-direction: row; align-items: center; gap: 8px; }
+    .row-check input { width: auto; margin: 0; }
+    button {
+      padding: 10px 15px; border-radius: 10px; border: 0;
+      background: #1f5235; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    button:hover { background: #163d27; }
+    button.danger { background: #b42318; padding: 6px 11px; font-size: 12px; }
+    button.edit-btn { background: #2b5b84; padding: 6px 11px; font-size: 12px; }
+    button.ghost { background: #eef2ec; color: #18231c; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .msg { margin-top: 10px; font-size: 13px; font-weight: 600; color: #b42318; }
+    .msg.ok { color: #1f5235; }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; border: 1px solid #e5eae2; border-radius: 12px; margin-bottom: 8px; background: #faf8f3;
+      font-size: 13px;
+    }
+    .actions { display: flex; gap: 6px; }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="card login-card" id="loginBox">
+    <h1>Admin kirish</h1>
+    <p class="sub">Login va parolni kiriting</p>
+    <form id="loginForm">
+      <label>Login <input type="text" name="username" required autocomplete="username" placeholder="Mallory" autofocus /></label>
+      <label>Parol
+        <span class="pass-wrap">
+          <input type="password" id="passInput" name="password" required autocomplete="current-password" placeholder="••••••••••••" />
+          <button type="button" class="eye-btn" id="toggleEyeBtn" aria-label="Parolni ko‘rsatish" title="Ko‘rsatish / Yashirish">👁</button>
+        </span>
+      </label>
+      <button type="submit" style="width:100%">Kirish</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+  </div>
+
+  <div class="wrap hidden" id="panelBox">
+    <div class="topbar">
+      <div>
+        <h2>da — To‘liq Admin boshqaruv</h2>
+        <div style="font-size:13px;color:#55655c;">Akkaunt: <strong>Mallory</strong> · Tizimda barcha o‘zgarishlar saqlanadi</div>
+      </div>
+      <button type="button" class="ghost" id="logoutBtn">Chiqish</button>
+    </div>
+
+    <div class="card">
+      <h2 id="animalFormTitle">Jonivor qo‘shish / Tahrirlash</h2>
+      <form id="animalForm" class="grid2">
+        <input type="hidden" name="id" value="" />
+        <label>Kategoriya
+          <select name="category">
+            <option value="cats">Mushuk (cats)</option>
+            <option value="dogs">It (dogs)</option>
+            <option value="other">Boshqa (other)</option>
+          </select>
+        </label>
+        <label>Ismi <input type="text" name="name" required placeholder="Пух / Лайма / Персик" /></label>
+        <label>Yoshi <input type="text" name="age" required placeholder="2 года / 2 yosh" /></label>
+        <label>Xususiyati <input type="text" name="trait" placeholder="Спокойный, Тактильный" /></label>
+        <label class="full">Rasm URL <input type="text" name="photoUrl" placeholder="https://..." /></label>
+        <label class="full">Tarix (История спасения) <textarea name="story" rows="2" placeholder="Qutqarilish va fe’l-atvor haqida..."></textarea></label>
+        <label class="full row-check"><input type="checkbox" name="hypoallergenic" /> Allergiyasi borlarga mos (Подходит аллергикам)</label>
+        <div class="full" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="submit" id="saveAnimalBtn">Bazaga saqlash</button>
+          <button type="button" class="ghost hidden" id="cancelEditBtn">Bekor qilish</button>
+          <span class="msg ok" id="animalMsg"></span>
+        </div>
+      </form>
+      <div id="animalsManageList" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Saytning barcha asosiy matnlari va aloqa</h2>
+      <form id="siteCfgForm" class="grid2">
+        <label class="full">Yuqori nishon (badge) <input type="text" name="heroBadge" /></label>
+        <label class="full">Asosiy sarlavha (H1) <input type="text" name="heroTitle" /></label>
+        <label class="full">Asosiy tavsif <textarea name="heroSubtitle" rows="2"></textarea></label>
+        <label>Katalog sarlavhasi <input type="text" name="catalogTitle" /></label>
+        <label>Katalog tavsifi <input type="text" name="catalogSub" /></label>
+        <label>Telefon <input type="text" name="phone" /></label>
+        <label>Email <input type="text" name="email" /></label>
+        <label class="full">Telegram <input type="text" name="telegram" /></label>
+        <div class="full" style="display:flex;align-items:center;gap:12px;">
+          <button type="submit">Matnlarni saqlash</button>
+          <span class="msg ok" id="cfgMsg"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Kelib tushgan arizalar</h2>
+      <div id="submissionsManageList"></div>
+    </div>
+  </div>
+
+  <script>
+    const toggleEyeBtn = document.getElementById("toggleEyeBtn");
+    const passInput = document.getElementById("passInput");
+    toggleEyeBtn.addEventListener("click", () => {
+      const isPass = passInput.type === "password";
+      passInput.type = isPass ? "text" : "password";
+      toggleEyeBtn.textContent = isPass ? "🙈" : "👁";
+    });
+
+    const TOKEN_KEY = "da_admin_token";
+    let token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || "";
+    let cachedAnimals = [];
+
+    function notifyParent() {
+      try {
+        localStorage.setItem("da_admin_sync", String(Date.now()));
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage({ type: "DA_ADMIN_UPDATED" }, "*");
+        }
+      } catch (_) {}
+    }
+
+    function showPanel(logged) {
+      document.getElementById("loginBox").classList.toggle("hidden", logged);
+      document.getElementById("panelBox").classList.toggle("hidden", !logged);
+      if (logged) {
+        loadAdminAnimals();
+        loadSiteCfgForm();
+        loadAdminSubmissions();
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("loginMsg");
+      msg.classList.remove("ok");
+      msg.textContent = "";
+      const payload = Object.fromEntries(new FormData(e.currentTarget).entries());
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.token) {
+        token = data.token;
+        sessionStorage.setItem(TOKEN_KEY, token);
+        localStorage.setItem(TOKEN_KEY, token);
+        notifyParent();
+        showPanel(true);
+      } else {
+        msg.textContent = "Login yoki parol noto‘g‘ri";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      token = "";
+      sessionStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(TOKEN_KEY);
+      notifyParent();
+      showPanel(false);
+    });
+
+    function resetAnimalForm() {
+      const f = document.getElementById("animalForm");
+      f.reset();
+      f.elements["id"].value = "";
+      document.getElementById("animalFormTitle").textContent = "Jonivor qo‘shish / Tahrirlash";
+      document.getElementById("saveAnimalBtn").textContent = "Bazaga saqlash";
+      document.getElementById("cancelEditBtn").classList.add("hidden");
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetAnimalForm);
+
+    function startEditAnimal(id) {
+      const a = cachedAnimals.find(x => x.id === id);
+      if (!a) return;
+      const f = document.getElementById("animalForm");
+      f.elements["id"].value = String(a.id);
+      f.elements["category"].value = a.category || "other";
+      f.elements["name"].value = a.name.ru || a.name.uz || "";
+      f.elements["age"].value = a.age.ru || a.age.uz || "";
+      const traits = a.traits.ru || a.traits.uz || [];
+      f.elements["trait"].value = traits.join(", ");
+      f.elements["photoUrl"].value = a.photoUrl || "";
+      f.elements["story"].value = a.story.ru || a.story.uz || "";
+      f.elements["hypoallergenic"].checked = Boolean(a.hypoallergenic);
+      document.getElementById("animalFormTitle").textContent = `Tahrirlash: ${a.name.ru || a.name.uz} (#${a.id})`;
+      document.getElementById("saveAnimalBtn").textContent = "O‘zgarishni saqlash";
+      document.getElementById("cancelEditBtn").classList.remove("hidden");
+      f.scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function loadAdminAnimals() {
+      const res = await fetch("/api/animals");
+      const data = await res.json();
+      cachedAnimals = data.animals || [];
+      const box = document.getElementById("animalsManageList");
+      box.innerHTML = cachedAnimals.map(a => `
+        <div class="list-item">
+          <span><strong>#${a.id}</strong> · <strong>${a.name.ru || a.name.uz}</strong> (${a.category}, ${a.age.ru || a.age.uz})</span>
+          <div class="actions">
+            <button type="button" class="edit-btn" onclick="startEditAnimal(${a.id})">Tahrirlash</button>
+            <button type="button" class="danger" onclick="deleteAnimal(${a.id})">O‘chirish</button>
+          </div>
+        </div>
+      `).join("") || "<p class='sub'>Jonivorlar yo‘q</p>";
+    }
+
+    async function deleteAnimal(id) {
+      await fetch(`/api/admin/animals?id=${id}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      notifyParent();
+      loadAdminAnimals();
+    }
+
+    document.getElementById("animalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const idVal = (fd.get("id") || "").toString().trim();
+      const payload = {
+        id: idVal,
+        category: fd.get("category"),
+        name: fd.get("name"),
+        age: fd.get("age"),
+        trait: fd.get("trait"),
+        photoUrl: fd.get("photoUrl"),
+        story: fd.get("story"),
+        hypoallergenic: fd.get("hypoallergenic") === "on"
+      };
+      const isEdit = Boolean(idVal);
+      const res = await fetch(isEdit ? `/api/admin/animals?id=${idVal}` : "/api/admin/animals", {
+        method: isEdit ? "PUT" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        document.getElementById("animalMsg").textContent = isEdit ? "Yangilandi!" : "Bazaga qo‘shildi!";
+        resetAnimalForm();
+        notifyParent();
+        loadAdminAnimals();
+      }
+    });
+
+    async function loadSiteCfgForm() {
+      const res = await fetch("/api/site-config");
+      if (!res.ok) return;
+      const cfg = await res.json();
+      const f = document.getElementById("siteCfgForm");
+      if (!f) return;
+      ["heroBadge", "heroTitle", "heroSubtitle", "catalogTitle", "catalogSub", "phone", "email", "telegram"].forEach(k => {
+        if (cfg[k] && f.elements[k]) f.elements[k].value = cfg[k];
+      });
+    }
+
+    document.getElementById("siteCfgForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(e.currentTarget).entries());
+      const res = await fetch("/api/site-config", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        document.getElementById("cfgMsg").textContent = "Matnlar saqlandi!";
+        notifyParent();
+      }
+    });
+
+    async function loadAdminSubmissions() {
+      const res = await fetch("/api/submissions");
+      const data = await res.json();
+      const box = document.getElementById("submissionsManageList");
+      const rows = [];
+      (data.surveys || []).forEach(s => {
+        const d = s.data || {};
+        rows.push(`
+          <div class="list-item">
+            <span><strong>[So‘rovnoma #${s.id}]</strong> ${d.clientName || ""} · ${d.contact || ""} · ${d.petType || ""}</span>
+            <button type="button" class="danger" onclick="deleteSub('survey', ${s.id})">O‘chirish</button>
+          </div>
+        `);
+      });
+      (data.commercial || []).forEach(c => {
+        const d = c.data || {};
+        rows.push(`
+          <div class="list-item">
+            <span><strong>[Tijorat #${c.id}]</strong> ${d.organization || ""} · ${d.contact || ""} · ${d.format || ""}</span>
+            <button type="button" class="danger" onclick="deleteSub('commercial', ${c.id})">O‘chirish</button>
+          </div>
+        `);
+      });
+      box.innerHTML = rows.join("") || "<p class='sub'>Arizalar yo‘q</p>";
+    }
+
+    async function deleteSub(kind, id) {
+      await fetch("/api/admin/submissions/delete", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ kind, id: String(id) })
+      });
+      notifyParent();
+      loadAdminSubmissions();
+    }
+
+    showPanel(Boolean(token));
+  </script>
+</body>
+</html>
