@@ -471,122 +471,27 @@ loadSubmissions();
   }
 })();
 
-
 /* === Hero Showcase Controls === */
 (() => {
-  const section = document.getElementById("heroShowcaseSection");
-  const frame = document.getElementById("heroVideoFrame");
   const video = document.getElementById("heroShowcaseVideo");
-  const playBtn = document.getElementById("togglePlayBtn");
-  const soundBtn = document.getElementById("toggleSoundBtn");
-  const slider = document.getElementById("volumeSlider");
-  const sizeBtn = document.getElementById("toggleSizeBtn");
-  const fsBtn = document.getElementById("toggleFullscreenBtn");
-  const note = document.getElementById("videoStatusNote");
-  if (!video || !section || !frame) return;
+  if (!video) return;
 
-  video.volume = slider ? Number(slider.value || 0.7) : 0.7;
-
-  function syncButtons() {
-    if (playBtn) {
-      playBtn.textContent = video.paused ? "▶" : "⏸";
-    }
-    if (soundBtn) {
-      if (video.muted || video.volume === 0) {
-        soundBtn.textContent = "🔇";
-      } else if (video.volume < 0.5) {
-        soundBtn.textContent = "🔉";
-      } else {
-        soundBtn.textContent = "🔊";
-      }
-    }
-    if (sizeBtn) {
-      const expanded = section.classList.contains("is-expanded");
-      sizeBtn.textContent = expanded ? "⤡" : "⤢";
+  function enforceMutedAutoplay() {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
+    video.controls = false;
+    if (video.paused) {
+      video.play().catch(() => {});
     }
   }
 
-  function applyViewportAdaptation() {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    if (isMobile && section.classList.contains("is-expanded")) {
-      video.style.objectFit = "contain";
-    } else {
-      video.style.objectFit = "cover";
+  enforceMutedAutoplay();
+  video.addEventListener("loadedmetadata", enforceMutedAutoplay);
+  video.addEventListener("volumechange", () => {
+    if (!video.muted || video.volume > 0) {
+      video.muted = true;
+      video.volume = 0;
     }
-  }
-
-  video.play().catch(() => {});
-  syncButtons();
-  applyViewportAdaptation();
-
-  if (playBtn) {
-    playBtn.addEventListener("click", () => {
-      if (video.paused) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-      syncButtons();
-    });
-  }
-
-  if (soundBtn) {
-    soundBtn.addEventListener("click", () => {
-      video.muted = !video.muted;
-      if (!video.muted && video.volume === 0) {
-        video.volume = 0.5;
-        if (slider) slider.value = "0.5";
-      }
-      syncButtons();
-    });
-  }
-
-  if (slider) {
-    slider.addEventListener("input", () => {
-      const val = Math.max(0, Math.min(1, Number(slider.value)));
-      video.volume = val;
-      video.muted = val === 0;
-      syncButtons();
-    });
-  }
-
-  if (sizeBtn) {
-    sizeBtn.addEventListener("click", () => {
-      section.classList.toggle("is-expanded");
-      applyViewportAdaptation();
-      syncButtons();
-    });
-  }
-
-  if (fsBtn) {
-    fsBtn.addEventListener("click", async () => {
-      try {
-        if (!document.fullscreenElement) {
-          await (frame.requestFullscreen ? frame.requestFullscreen() : video.requestFullscreen?.());
-        } else {
-          await document.exitFullscreen();
-        }
-      } catch (_) {}
-    });
-  }
-
-  if (note) {
-    video.addEventListener("waiting", () => {
-      note.style.display = "flex";
-      note.textContent = "Yuklanmoqda...";
-    });
-    video.addEventListener("playing", () => {
-      note.style.display = "none";
-    });
-    video.addEventListener("canplay", () => {
-      note.style.display = "none";
-    });
-    video.addEventListener("error", () => {
-      note.style.display = "flex";
-      note.textContent = "Video yuklanmadi";
-    });
-  }
-
-  window.addEventListener("resize", applyViewportAdaptation, { passive: true });
-  window.addEventListener("orientationchange", applyViewportAdaptation, { passive: true });
+  });
 })();
