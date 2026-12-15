@@ -61,13 +61,15 @@
     <video
       id="heroShowcaseVideo"
       class="hero-video-player"
-      src="/hero-video.mp4"
       autoplay
       muted
       loop
       playsinline
-      preload="metadata"
-    ></video>
+      preload="auto"
+    >
+      <source src="/hero-video.mp4" type="video/mp4">
+    </video>
+    <div id="videoStatusNote" class="video-status-note" style="display:none;"></div>
     <div class="hero-video-controls">
       <button type="button" id="toggleSoundBtn" class="video-ctrl-btn">🔇 Ovoz</button>
       <button type="button" id="togglePlayBtn" class="video-ctrl-btn">⏸ Pauza</button>

@@ -419,12 +419,11 @@ input, select, textarea {
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
 }
 
-
 /* === Hero Showcase Video === */
 .hero-showcase {
   width: 100%;
-  max-width: 1320px;
-  margin: 20px auto 32px;
+  max-width: 680px;
+  margin: 14px auto 24px;
   padding: 0 16px;
   box-sizing: border-box;
 }
@@ -432,13 +431,12 @@ input, select, textarea {
 .hero-video-frame {
   position: relative;
   width: 100%;
-  min-height: 440px;
-  max-height: 78vh;
+  max-height: 360px;
   aspect-ratio: 16 / 9;
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
   background: #14110f;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
 }
 
 .hero-video-player {
@@ -448,23 +446,37 @@ input, select, textarea {
   object-fit: cover;
 }
 
+.video-status-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  background: rgba(20, 17, 15, 0.78);
+  z-index: 2;
+}
+
 .hero-video-controls {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  right: 12px;
+  bottom: 12px;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   z-index: 3;
 }
 
 .video-ctrl-btn {
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(20, 17, 15, 0.72);
   color: #fff;
   backdrop-filter: blur(8px);
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -473,9 +485,13 @@ input, select, textarea {
 }
 
 @media (max-width: 768px) {
+  .hero-showcase {
+    max-width: 100%;
+    margin: 10px auto 18px;
+  }
+
   .hero-video-frame {
-    min-height: 250px;
-    max-height: 55vh;
+    max-height: 220px;
     border-radius: 16px;
   }
 }
