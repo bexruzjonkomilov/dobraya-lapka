@@ -56,8 +56,8 @@
   </header>
 
   <main>
-<section class="hero-showcase" aria-label="Добрая лапка видео">
-  <div class="hero-video-frame">
+<section id="heroShowcaseSection" class="hero-showcase" aria-label="Добрая лапка видео">
+  <div id="heroVideoFrame" class="hero-video-frame">
     <video
       id="heroShowcaseVideo"
       class="hero-video-player"
@@ -71,8 +71,21 @@
     </video>
     <div id="videoStatusNote" class="video-status-note" style="display:none;"></div>
     <div class="hero-video-controls">
-      <button type="button" id="toggleSoundBtn" class="video-ctrl-btn">🔇 Ovoz</button>
-      <button type="button" id="togglePlayBtn" class="video-ctrl-btn">⏸ Pauza</button>
+      <button type="button" id="togglePlayBtn" class="video-ctrl-btn" title="O‘ynatish / Pauza">⏸</button>
+      <button type="button" id="toggleSoundBtn" class="video-ctrl-btn" title="Ovozni yoqish / o‘chirish">🔇</button>
+      <input
+        type="range"
+        id="volumeSlider"
+        class="video-volume-slider"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.7"
+        aria-label="Ovoz balandligi"
+        title="Ovoz balandligi"
+      >
+      <button type="button" id="toggleSizeBtn" class="video-ctrl-btn" title="Katta / Kichik">⤢</button>
+      <button type="button" id="toggleFullscreenBtn" class="video-ctrl-btn" title="To‘liq ekran">⛶</button>
     </div>
   </div>
 </section>
