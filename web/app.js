@@ -443,3 +443,30 @@ window.addEventListener("storage", (event) => {
 applyTexts();
 loadAnimals();
 loadSubmissions();
+
+
+(() => {
+  const video = document.getElementById("heroShowcaseVideo");
+  const soundBtn = document.getElementById("toggleSoundBtn");
+  const playBtn = document.getElementById("togglePlayBtn");
+  if (!video) return;
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      video.muted = !video.muted;
+      soundBtn.textContent = video.muted ? "🔇 Ovoz" : "🔊 Ovoz yoqilgan";
+    });
+  }
+
+  if (playBtn) {
+    playBtn.addEventListener("click", () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+        playBtn.textContent = "⏸ Pauza";
+      } else {
+        video.pause();
+        playBtn.textContent = "▶ Davom";
+      }
+    });
+  }
+})();
